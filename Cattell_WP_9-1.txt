@@ -1,1 +1,12 @@
 When should you trap for exceptions?
+In Python, you should trap for exceptions basically any time your code has to deal with the "unpredictability of the real world.
+" When you’re just writing internal logic, you’re in the driver’s seat. But the second your code interacts with a user, a file, or 
+the internet, things can go sideways fast.
+
+For example, if you ask a user for their age and they type "twenty" instead of "20," your program will crash with a ValueError 
+unless you have a try/except block to catch it. The same goes for files; you might think a file exists, but if it was moved or 
+renamed, Python will throw a FileNotFoundError. By trapping these, you can give the user a helpful hint instead of letting the program just die.
+
+Ultimately, you trap exceptions because you want your software to be "bulletproof." It’s much more professional to show a friendly 
+message like "Oops, that file is missing!" than to let the program crash with a scary wall of error text. It keeps the user happy 
+and makes your code way more resilient.
